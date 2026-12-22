@@ -1,0 +1,10 @@
+# 설치하면 생기는 것들은 올리지 않는다
+venv/
+state/
+__pycache__/
+
+# 저장소 전체 규칙은 실제 자료가 올라가지 않도록 CSV·JSON을 막아 둔다.
+# 아래 파일은 연습용으로 만든 가상 값이라 예외로 둔다(실제 인원·기록과 관계없음).
+!web/problems.json
+!web/data/
+!web/data/*.csv
