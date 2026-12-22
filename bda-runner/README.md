@@ -26,6 +26,7 @@ rm -rf /tmp/bda-src && git clone --depth 1 --branch claude/adoring-bell-514vgo h
 | `server.py` | 현황판을 내보내고 `/api/run`으로 코드를 실행한다. 표준 라이브러리만 쓴다. |
 | `grade.py` | 제2유형 「제출」: result.csv를 시험 규칙대로 살피고 평가지표를 계산한다. |
 | `web/` | 현황판 화면, 문제 30개, 연습용 데이터(모두 가상 값). |
+| `colab/` | 문제마다 하나씩 있는 구글 코랩 노트 30개와 만드는 스크립트. 맥 없이 밖에서 실행해 볼 때 쓴다(아래 참고). |
 | `venv/` | 설치할 때 만들어지는 파이썬 환경(pandas 2.2.2, scikit-learn 1.5.2, scipy 1.14.1, statsmodels 0.14.1). |
 | `state/` | 열쇠(`token.txt`), 진도(`progress.json`), 기록(`server.log`). |
 
@@ -44,3 +45,13 @@ rm -rf /tmp/bda-src && git clone --depth 1 --branch claude/adoring-bell-514vgo h
 bash uninstall.sh      # 서버를 끄고 자동 시작 등록을 지운다
 rm -rf ~/bda-runner    # 폴더를 지우면 끝
 ```
+
+## 구글 코랩 노트 (`colab/`)
+
+맥이 없는 곳에서도 코드를 돌려 볼 수 있게, 문제마다 코랩 노트를 하나씩 두었다. 현황판 문제 카드의 「코랩에서 열기」가 이 노트를 연다.
+이 서버와는 관계없이 따로 동작한다.
+
+- 노트 구성: 안내와 문제 → 데이터 준비 칸 → 코딩 영역 칸(시험의 기본 코드) → 제2유형은 채점 칸.
+- 데이터 준비 칸은 `web/data/`의 연습용 파일을 이 저장소에서 내려받는다. 주소에 커밋 번호를 넣어 두어서, 브랜치가 바뀌어도 그대로 열린다.
+- 코랩으로 연 노트는 임시 사본이다. 쓴 코드를 남기려면 현황판의 코딩 영역에 붙여 넣거나 Drive에 사본을 저장한다.
+- 문제가 바뀌면 다시 만든다: `python colab/build_colab.py web/problems.json colab <데이터가 있는 커밋 번호>`
